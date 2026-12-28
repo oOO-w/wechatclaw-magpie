@@ -1,0 +1,18 @@
+:root { color-scheme: light; }
+body { margin: 0; padding: 24px; font: 14px/1.6 system-ui, -apple-system, "PingFang SC", sans-serif; background: #f7f8fa; color: #1f2329; }
+main { max-width: 780px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+.sub { margin: 0 0 20px; color: #646a73; }
+.card { background: #fff; border: 1px solid #e5e6eb; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+code { background: #f2f3f5; border-radius: 4px; padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 6px 8px; border-bottom: 1px solid #f0f1f3; vertical-align: top; }
+td:first-child { width: 42%; white-space: nowrap; }
+.note { color: #b35b00; background: #fff7e6; border-radius: 6px; padding: 8px 12px; margin: 12px 0 0; }
+pre { background: #f7f8fa; border-radius: 6px; padding: 10px; overflow: auto; font-size: 12px; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button { background: #07c160; color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.link-btn { color: #1f2329; border: 1px solid #e5e6eb; border-radius: 8px; padding: 7px 14px; text-decoration: none; }
+.link-btn[href="#"], .link-btn:not([href]) { display: none; }

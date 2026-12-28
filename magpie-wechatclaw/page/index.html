@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>WeChatClaw 桥接</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="_magpie/bridge.js"></script>
+  <script src="runtime.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>WeChatClaw 桥接</h1>
+    <p class="sub">在 magpie 里直接运行微信官方 ClawBot：/别名 可指向 magpie 网关模型或本机 WorkBuddy CLI 模型，/magpie 命令管理 agent。</p>
+
+    <section class="card" id="bind-card">
+      <h2>微信扫码绑定</h2>
+      <p id="bind-hint" class="sub">点下面按钮打开本机绑定页，用微信扫码确认即可；绑定后自动开始收发消息。</p>
+      <div class="actions">
+        <button id="bind-btn" type="button">扫码绑定 / 换绑</button>
+        <a id="bind-link" class="link-btn" href="#" target="_blank" rel="noreferrer">在新窗口打开</a>
+      </div>
+      <p class="note">绑定页只监听本机 <code>127.0.0.1</code>，凭证保存在本机 <code>~/.config/magpie/wechatclaw-state.json</code>。同一微信号只能有一条 ClawBot 连接，换绑前请停用旧桥。</p>
+    </section>
+
+    <section class="card">
+      <h2>开始使用</h2>
+      <ol>
+        <li>扫码绑定微信（上方按钮）</li>
+        <li>用 magpie 网关模型：在 magpie 里添加 provider（<code>magpie provider add deepseek sk-…</code>）</li>
+        <li>用 WorkBuddy 自带模型（如 Hy4.1 flash）：先在终端运行 <code>codebuddy</code> 并用 <code>/login</code> 登录，再发 <code>/agent hy4 cli:hy4.1-flash</code> 建别名</li>
+        <li>微信里发 <code>/help</code> 查看别名，发 <code>/别名 问题</code> 开始对话</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>微信命令速查</h2>
+      <table>
+        <tr><td><code>/别名 问题</code></td><td>单次用该模型提问</td></tr>
+        <tr><td><code>/别名</code></td><td>持久切换到该模型</td></tr>
+        <tr><td><code>/help</code> · <code>/list</code></td><td>列出可用别名和命令</td></tr>
+        <tr><td><code>/aliases</code></td><td>别名与模型对照</td></tr>
+        <tr><td><code>/agent 名 模型</code></td><td>新增或修改自定义别名</td></tr>
+        <tr><td><code>/agent hy4 cli:hy4.1-flash</code></td><td>让别名走本机 WorkBuddy CLI 的 Hy4.1 flash 模型</td></tr>
+        <tr><td><code>/default 别名</code></td><td>设置全局默认别名</td></tr>
+        <tr><td><code>/new</code> · <code>/clear</code></td><td>清空当前会话上下文</td></tr>
+        <tr><td><code>/status</code></td><td>桥与网关状态</td></tr>
+        <tr><td><code>/magpie ls</code></td><td>列出 magpie 检测到的 agent</td></tr>
+        <tr><td><code>/magpie dsh 模型</code></td><td>给某个 agent 切模型</td></tr>
+        <tr><td><code>/magpie use 快照</code></td><td>应用配置快照</td></tr>
+        <tr><td><code>/magpie help</code></td><td>全部 magpie 管理命令</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>插件选项</h2>
+      <pre id="opts">读取中…</pre>
+    </section>
+  </main>
+</body>
+</html>

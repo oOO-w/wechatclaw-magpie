@@ -1,0 +1,26 @@
+{
+  "name": "magpie-wechatclaw",
+  "version": "0.1.0",
+  "description": "WeChat official ClawBot bridge inside magpie: /alias routing to magpie gateway models plus agent management commands",
+  "type": "module",
+  "main": "./index.mjs",
+  "keywords": ["magpie", "wechatclaw", "clawbot", "wechat", "bridge", "opencode", "plugin"],
+  "license": "MIT",
+  "magpie": {
+    "name": "WeChatClaw 桥接",
+    "summary": {
+      "zh": "在 magpie 里直接跑微信官方 ClawBot：/别名 切换 magpie 网关模型，微信里管理 agent",
+      "en": "Run WeChat official ClawBot inside magpie: /alias routing to magpie gateway models and agent management"
+    },
+    "hooks": "./hooks.mjs",
+    "page": {
+      "title": "WeChatClaw",
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "titles": { "zh": "WeChatClaw 桥接" }
+    },
+    "panels": [
+      { "slot": "agents", "file": "page/agents-panel.html", "title": "WeChatClaw" }
+    ]
+  }
+}
